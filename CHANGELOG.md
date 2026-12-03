@@ -1,5 +1,16 @@
 # Change Log
 
+## [v3.2.0]
+
+**Tooling, Media, WebGPU Stability & Comprehensive Test Suite**
+
+- Upgraded build & lint toolchain (`vite` 8, `vike` 0.4.270, `vitest` 5, `eslint` 10, `stylelint` 18, `sass` 1.108, `sharp` 0.35), enforced strict TypeScript and `no-explicit-any`, and added automated GitHub Actions PR CI.
+- Overhauled SEO, accessibility, and styling: fixed meta descriptions, canonical/`og:*`/Twitter tags, GA Consent Mode v2 ordering, `Person`/`WebSite` JSON-LD, replaced deprecated RFS Sass with native CSS `clamp()`, achieved 100% WCAG 2.1 AA contrast, and added `prefers-reduced-motion` support.
+- Optimized media delivery: refactored `<Picture>` to width-descriptor `srcset` + portrait art direction (cutting HTML size by 53–64%), added lazy `IntersectionObserver` `<Video>`, and re-encoded Azizi Life's showcase video from 28.3 MB to 4.96 MB.
+- Hardened Visual Intelligence WebGPU/WebGL2 engine: fixed WebGPU `[0, 1]` depth projection, batched compute + instanced quad rendering into a single command buffer, paused off-screen/hidden loops, prevented resize-induced `OffscreenCanvas` device loss via debounced in-rAF backing resizes + `ctx.unconfigure()`, and added automatic two-tier WebGPU recovery with WebGL2 fallback.
+- Upgraded Service Worker (`dwc-v3.2.0`) with Cache-First `/assets/*`, AVIF support, HTTP 206 guard, and safe offline fallback.
+- Expanded test suite from 21 to 108 automated checks: unit/worker/Service Worker tests with v8 coverage, SolidJS DOM component tests, post-build HTML/SEO/no-leak verification, and Playwright E2E + WCAG 2.1 AA + 16 deterministic visual regression screenshot baselines.
+
 ## [v3.1.0]
 
 **WebGPU Integration & Architecture Overhaul**
