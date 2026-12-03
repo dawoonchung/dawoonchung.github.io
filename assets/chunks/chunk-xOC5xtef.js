@@ -1,0 +1,1 @@
+import{D as e,O as t}from"./chunk-nzBPqfU6.js";function n(n,r){let i=new IntersectionObserver(([{isIntersecting:e}])=>{e?document.body.classList.add(`intro`):document.body.classList.remove(`intro`)},{rootMargin:`-24px 0% 0% 0%`});t(()=>{document.body.classList.add(n),i.observe(r)}),e(()=>{document.body.classList.remove(n,`intro`),i.disconnect()})}export{n as t};
