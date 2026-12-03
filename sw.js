@@ -1,19 +1,22 @@
 /**
  * Service Worker for dawoonchung.com
  *
- * Strategy: Stale-While-Revalidate for static assets, Network-First for
- * HTML pages. This gives instant repeat visits while keeping content fresh.
+ * Strategy:
+ * - Content-hashed Vite bundles (/assets/*): Cache-First (immutable).
+ * - Other static assets: Stale-While-Revalidate.
+ * - HTML pages: Network-First with cache fallback.
  */
 
-const CACHE_NAME = 'dwc-v3.0.0';
+const CACHE_NAME = 'dwc-v3.2.0';
 
-/** Extensions to cache with stale-while-revalidate. */
+/** Extensions to cache for non-hashed static assets. */
 const CACHEABLE_EXTENSIONS = [
   '.js',
   '.css',
   '.woff2',
   '.woff',
   '.ttf',
+  '.avif',
   '.jpg',
   '.jpeg',
   '.png',
@@ -29,10 +32,18 @@ const CACHEABLE_EXTENSIONS = [
 const PRECACHE_URLS = ['/', '/favicon.ico', '/logo192.png'];
 
 /**
- * Check if a request URL points to a cacheable static asset.
+ * Check if a request pathname points to a content-hashed Vite asset.
  */
-function isCacheableAsset(url) {
-  return CACHEABLE_EXTENSIONS.some((ext) => url.endsWith(ext));
+function isImmutableAsset(pathname) {
+  return pathname.startsWith('/assets/');
+}
+
+/**
+ * Check if a request pathname points to a cacheable static asset.
+ */
+function isCacheableAsset(pathname) {
+  const lower = pathname.toLowerCase();
+  return CACHEABLE_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
 /**
@@ -67,10 +78,6 @@ self.addEventListener('activate', (event) => {
 
 /**
  * Fetch handler.
- *
- * - Static assets: Stale-While-Revalidate (serve from cache instantly,
- *   update cache in background).
- * - HTML pages: Network-First (try network, fall back to cache).
  */
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -78,22 +85,42 @@ self.addEventListener('fetch', (event) => {
   // Only handle GET requests.
   if (request.method !== 'GET') return;
 
-  // Skip cross-origin requests (Typekit, GTM, etc.).
-  if (!request.url.startsWith(self.location.origin)) return;
+  const url = new URL(request.url);
 
-  if (isCacheableAsset(request.url)) {
-    // Stale-While-Revalidate for static assets.
+  // Skip cross-origin requests (Google Fonts, GTM, etc.).
+  if (url.origin !== self.location.origin) return;
+
+  if (isImmutableAsset(url.pathname)) {
+    // Cache-First for content-hashed Vite assets.
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request)
+            .then((response) => {
+              // Guard against 206 Partial Content (unsupported by Cache.put).
+              if (response.status === 200) {
+                cache.put(request, response.clone());
+              }
+              return response;
+            })
+            .catch(() => new Response('Offline', { status: 503 }));
+        }),
+      ),
+    );
+  } else if (isCacheableAsset(url.pathname)) {
+    // Stale-While-Revalidate for unhashed static assets.
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(request).then((cached) => {
           const fetchPromise = fetch(request)
             .then((response) => {
-              if (response.ok) {
+              if (response.status === 200) {
                 cache.put(request, response.clone());
               }
               return response;
             })
-            .catch(() => cached);
+            .catch(() => cached || new Response('Offline', { status: 503 }));
 
           return cached || fetchPromise;
         }),
@@ -104,7 +131,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.status === 200) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           }
