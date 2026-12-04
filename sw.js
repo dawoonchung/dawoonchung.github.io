@@ -2,12 +2,12 @@
  * Service Worker for dawoonchung.com
  *
  * Strategy:
- * - Content-hashed Vite bundles (/assets/*): Cache-First (immutable).
+ * - Content-hashed Astro/Vite bundles (/_astro/*, /assets/*): Cache-First (immutable).
  * - Other static assets: Stale-While-Revalidate.
  * - HTML pages: Network-First with cache fallback.
  */
 
-const CACHE_NAME = 'dwc-v3.2.0';
+const CACHE_NAME = 'dwc-v4.0.0';
 
 /** Extensions to cache for non-hashed static assets. */
 const CACHEABLE_EXTENSIONS = [
@@ -32,10 +32,10 @@ const CACHEABLE_EXTENSIONS = [
 const PRECACHE_URLS = ['/', '/favicon.ico', '/logo192.png'];
 
 /**
- * Check if a request pathname points to a content-hashed Vite asset.
+ * Check if a request pathname points to a content-hashed Astro/Vite asset.
  */
 function isImmutableAsset(pathname) {
-  return pathname.startsWith('/assets/');
+  return pathname.startsWith('/_astro/') || pathname.startsWith('/assets/');
 }
 
 /**

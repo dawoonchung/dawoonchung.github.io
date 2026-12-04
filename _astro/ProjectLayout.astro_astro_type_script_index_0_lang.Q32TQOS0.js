@@ -1,0 +1,1 @@
+import{n as e}from"./dom-observers.CrWGD11F.js";var t=document.querySelector(`[data-project-hero]`);t&&e(t);

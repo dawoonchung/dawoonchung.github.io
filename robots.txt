@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dawoonchung.com/sitemap.xml
+Sitemap: https://dawoonchung.com/sitemap-index.xml

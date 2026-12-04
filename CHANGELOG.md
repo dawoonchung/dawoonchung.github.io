@@ -1,5 +1,14 @@
 # Change Log
 
+## [v4.0.0]
+
+**Astro 7 + Solid 2.0 Architecture Migration**
+
+- Migrated static site generation from Vike + Solid 1.9 to **Astro 7** (`astro@7.4`) with **`@astrojs/solid-js@8`** and **Solid 2.0** (`solid-js@2.0`, `@solidjs/web@2.0`).
+- Converted site chrome (`BaseLayout`, `Head`, `Toolbar`, `Menu`, `Footer`) and static pages (`/about`, `azizi-life`, `mobility-study`, `typing-practice`, `synaesthesify`) to zero-framework-JS `.astro` components, laying the groundwork for future Markdown/MDX case studies and blog posts.
+- Preserved interactive Home scroll borders and the Visual Intelligence WebGPU/WebGL2 Web Worker experience as hydrated Solid 2.0 islands (`client:load`).
+- Adopted Astro defaults (`dist/` output directory and `@astrojs/sitemap` generating `sitemap-index.xml`), bumped Service Worker cache (`dwc-v4.0.0`) for `/_astro/*` immutable bundles, and added `astro check`, `eslint-plugin-astro`, and `prettier-plugin-astro` to CI.
+
 ## [v3.2.0]
 
 **Tooling, Media, WebGPU Stability & Comprehensive Test Suite**
