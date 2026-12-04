@@ -90,6 +90,15 @@ self.addEventListener('fetch', (event) => {
   // Skip cross-origin requests (Google Fonts, GTM, etc.).
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept Vite/Astro dev server module requests.
+  if (
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/src/')
+  ) {
+    return;
+  }
+
   if (isImmutableAsset(url.pathname)) {
     // Cache-First for content-hashed Vite assets.
     event.respondWith(
