@@ -1,5 +1,15 @@
 # Change Log
 
+## [v4.1.0]
+
+**Sharp Image Pipeline, MDX Content Collections, Blog Foundation & Home SSR Trim**
+
+- Replaced 653 manually pre-generated image variants, 37 `.ts` image export modules, and 2 image scripts with 40 source JPGs optimized at build time via Astro's Sharp pipeline (`astro:assets` AVIF/WebP/JPEG responsive `srcset`s + `node_modules/.astro` CI caching), shrinking tracked Git image storage by 73% and deployed `dist/` output by 26%.
+- Migrated all 4 static portfolio case studies (`synaesthesify`, `azizi-life`, `mobility-study`, `typing-practice`) to Astro 7 MDX Content Collections (`src/content.config.ts` + `@astrojs/mdx` + Shiki syntax highlighting) with zero-boilerplate Markdown authoring, shared `MdxContent`/`MdxImage`/`MdxLink` primitives, and pixel-verified layout parity.
+- Added the MDX `/blog` foundation (`src/content/blog/`, `/blog`, `/blog/[slug]`, `BlogPosting` JSON-LD, reading time, and `draft: true` workflow) with automatic navigation and sitemap visibility once the first post is published.
+- Converted the Home (`/`) page to pure Astro SSR with lightweight vanilla scroll/theme observers and lazy `client:visible` hydration for the Visual Intelligence 3D cover (eliminating ~98 KB of eager above-the-fold JS), added an editorial `404.astro` page, restored the Visual Intelligence loading spinner to the bottom-right corner, and disabled Service Worker registration in dev mode.
+- Expanded automated test coverage to 151 checks: CSS-module propagation & nested-`:has()` validity build guards, full adjacent-combination computed-spacing assertions, and 36 deterministic desktop + mobile visual regression baselines at `maxDiffPixelRatio: 0.001`.
+
 ## [v4.0.0]
 
 **Astro 7 + Solid 2.0 Architecture Migration**

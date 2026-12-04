@@ -7,7 +7,7 @@
  * - HTML pages: Network-First with cache fallback.
  */
 
-const CACHE_NAME = 'dwc-v4.0.0';
+const CACHE_NAME = 'dwc-v4.1.0';
 
 /** Extensions to cache for non-hashed static assets. */
 const CACHEABLE_EXTENSIONS = [
