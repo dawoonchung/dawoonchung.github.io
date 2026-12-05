@@ -1,1 +1,0 @@
-import{b as e,x as t}from"./web.BS1r9600.js";var[n,r]=e(()=>t([!0,!0,!0]));function i(e){r(t=>t.map((t,n)=>n===e?!t:t))}export{r as n,i as r,n as t};
