@@ -1,1 +1,0 @@
-import{t as e}from"./dom-observers.CrWGD11F.js";var t=document.querySelectorAll(`video[data-lazy-video]`);e(t);

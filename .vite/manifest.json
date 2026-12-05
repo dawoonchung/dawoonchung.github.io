@@ -1,0 +1,99 @@
+{
+  "_dom-observers._91Q7ojx.js": {
+    "file": "_astro/dom-observers._91Q7ojx.js",
+    "name": "dom-observers"
+  },
+  "_vi-state.Dc12ZXD1.js": {
+    "file": "_astro/vi-state.Dc12ZXD1.js",
+    "name": "vi-state",
+    "imports": [
+      "_web.BS1r9600.js"
+    ]
+  },
+  "_visual_intelligence.module.BwRmfw10.js": {
+    "file": "_astro/visual_intelligence.module.BwRmfw10.js",
+    "name": "visual_intelligence.module",
+    "imports": [
+      "_web.BS1r9600.js"
+    ],
+    "assets": [
+      "_astro/gl-worker-D_vXRkkN.js"
+    ]
+  },
+  "_web.BS1r9600.js": {
+    "file": "_astro/web.BS1r9600.js",
+    "name": "web"
+  },
+  "node_modules/.pnpm/@astrojs+solid-js@8.0.0_@solidjs+web@2.0.4_solid-js@2.0.4__@testing-library+jest-dom@8._6aef7aea93428761d45f20cbf50188d9/node_modules/@astrojs/solid-js/dist/client.js": {
+    "file": "_astro/client.D1w0wHXf.js",
+    "name": "client",
+    "src": "node_modules/.pnpm/@astrojs+solid-js@8.0.0_@solidjs+web@2.0.4_solid-js@2.0.4__@testing-library+jest-dom@8._6aef7aea93428761d45f20cbf50188d9/node_modules/@astrojs/solid-js/dist/client.js",
+    "isEntry": true,
+    "imports": [
+      "_web.BS1r9600.js"
+    ]
+  },
+  "src/components/project/ProjectHeroObserver.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/ProjectHeroObserver.astro_astro_type_script_index_0_lang.CxuKPKHQ.js",
+    "name": "ProjectHeroObserver.astro_astro_type_script_index_0_lang",
+    "src": "src/components/project/ProjectHeroObserver.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true,
+    "imports": [
+      "_dom-observers._91Q7ojx.js"
+    ]
+  },
+  "src/components/video/Video.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/Video.astro_astro_type_script_index_0_lang.Cme1t5Ap.js",
+    "name": "Video.astro_astro_type_script_index_0_lang",
+    "src": "src/components/video/Video.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true,
+    "imports": [
+      "_dom-observers._91Q7ojx.js"
+    ]
+  },
+  "src/pages/index.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/index.astro_astro_type_script_index_0_lang.Cdy8X-XZ.js",
+    "name": "index.astro_astro_type_script_index_0_lang",
+    "src": "src/pages/index.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true
+  },
+  "src/projects/visual_intelligence/noise_cancelling_toggles.tsx": {
+    "file": "_astro/noise_cancelling_toggles.CnhfXvmM.js",
+    "name": "noise_cancelling_toggles",
+    "src": "src/projects/visual_intelligence/noise_cancelling_toggles.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.BS1r9600.js",
+      "_vi-state.Dc12ZXD1.js"
+    ]
+  },
+  "src/projects/visual_intelligence/visual_intelligence_cover.tsx": {
+    "file": "_astro/visual_intelligence_cover.DI4MM0f7.js",
+    "name": "visual_intelligence_cover",
+    "src": "src/projects/visual_intelligence/visual_intelligence_cover.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.BS1r9600.js",
+      "_visual_intelligence.module.BwRmfw10.js"
+    ]
+  },
+  "src/projects/visual_intelligence/visual_intelligence_stage.tsx": {
+    "file": "_astro/visual_intelligence_stage.CaEx-Mf8.js",
+    "name": "visual_intelligence_stage",
+    "src": "src/projects/visual_intelligence/visual_intelligence_stage.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.BS1r9600.js",
+      "_visual_intelligence.module.BwRmfw10.js",
+      "_vi-state.Dc12ZXD1.js"
+    ]
+  },
+  "_worker__astro/gl-worker-D_vXRkkN.js": {
+    "src": "src/projects/visual_intelligence/worker/gl-worker.ts",
+    "file": "_astro/gl-worker-D_vXRkkN.js",
+    "isWorkerEntry": true,
+    "name": "gl-worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}
