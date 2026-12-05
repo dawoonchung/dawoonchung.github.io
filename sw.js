@@ -2,12 +2,16 @@
  * Service Worker for dawoonchung.com
  *
  * Strategy:
+ * - Range requests & video streams (.mp4/.webm): Bypass SW (native HTTP cache + Range seeking).
  * - Content-hashed Astro/Vite bundles (/_astro/*, /assets/*): Cache-First (immutable).
- * - Other static assets: Stale-While-Revalidate.
- * - HTML pages: Network-First with cache fallback.
+ * - Other static assets: Stale-While-Revalidate (with event.waitUntil).
+ * - HTML pages: Network-First with Navigation Preload + cache fallback.
  */
 
 const CACHE_NAME = 'dwc-v4.1.0';
+
+/** Video extensions delegated directly to native HTTP Range/cache handling. */
+const VIDEO_EXTENSIONS = ['.mp4', '.webm'];
 
 /** Extensions to cache for non-hashed static assets. */
 const CACHEABLE_EXTENSIONS = [
@@ -23,19 +27,29 @@ const CACHEABLE_EXTENSIONS = [
   '.webp',
   '.svg',
   '.ico',
-  '.mp4',
-  '.webm',
   '.pdf',
+  '.webmanifest',
 ];
 
-/** Paths to pre-cache on install (critical resources). */
-const PRECACHE_URLS = ['/', '/favicon.ico', '/logo192.png'];
+/** Paths to pre-cache on install (critical shell only). */
+const PRECACHE_URLS = ['/'];
+
+/**
+ * Check if a request pathname points to a streaming video asset.
+ */
+function isVideoAsset(pathname) {
+  const lower = pathname.toLowerCase();
+  return VIDEO_EXTENSIONS.some((ext) => lower.endsWith(ext));
+}
 
 /**
  * Check if a request pathname points to a content-hashed Astro/Vite asset.
  */
 function isImmutableAsset(pathname) {
-  return pathname.startsWith('/_astro/') || pathname.startsWith('/assets/');
+  return (
+    (pathname.startsWith('/_astro/') || pathname.startsWith('/assets/')) &&
+    !isVideoAsset(pathname)
+  );
 }
 
 /**
@@ -47,7 +61,7 @@ function isCacheableAsset(pathname) {
 }
 
 /**
- * Install: pre-cache critical resources and activate immediately.
+ * Install: pre-cache critical shell and activate immediately.
  */
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -59,20 +73,24 @@ self.addEventListener('install', (event) => {
 });
 
 /**
- * Activate: clean up old caches from previous versions.
+ * Activate: clean up old caches, enable Navigation Preload, and claim clients.
  */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
+    Promise.all([
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter((key) => key !== CACHE_NAME)
+              .map((key) => caches.delete(key)),
+          ),
         ),
-      )
-      .then(() => self.clients.claim()),
+      self.registration?.navigationPreload
+        ? self.registration.navigationPreload.enable()
+        : Promise.resolve(),
+    ]).then(() => self.clients.claim()),
   );
 });
 
@@ -85,22 +103,26 @@ self.addEventListener('fetch', (event) => {
   // Only handle GET requests.
   if (request.method !== 'GET') return;
 
+  // Bypass HTTP Range requests (e.g. Safari/Chromium <video> seeking).
+  if (request.headers && request.headers.has('range')) return;
+
   const url = new URL(request.url);
 
-  // Skip cross-origin requests (Google Fonts, GTM, etc.).
+  // Skip cross-origin requests (GTM, etc.).
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept Vite/Astro dev server module requests.
+  // Never intercept Vite/Astro dev server module requests or video files.
   if (
     url.pathname.startsWith('/node_modules/') ||
     url.pathname.startsWith('/@') ||
-    url.pathname.startsWith('/src/')
+    url.pathname.startsWith('/src/') ||
+    isVideoAsset(url.pathname)
   ) {
     return;
   }
 
   if (isImmutableAsset(url.pathname)) {
-    // Cache-First for content-hashed Vite assets.
+    // Cache-First for content-hashed Astro/Vite assets.
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(request).then((cached) => {
@@ -109,7 +131,8 @@ self.addEventListener('fetch', (event) => {
             .then((response) => {
               // Guard against 206 Partial Content (unsupported by Cache.put).
               if (response.status === 200) {
-                cache.put(request, response.clone());
+                const putPromise = cache.put(request, response.clone());
+                event.waitUntil?.(putPromise);
               }
               return response;
             })
@@ -125,24 +148,34 @@ self.addEventListener('fetch', (event) => {
           const fetchPromise = fetch(request)
             .then((response) => {
               if (response.status === 200) {
-                cache.put(request, response.clone());
+                return cache
+                  .put(request, response.clone())
+                  .then(() => response);
               }
               return response;
             })
             .catch(() => cached || new Response('Offline', { status: 503 }));
 
-          return cached || fetchPromise;
+          if (cached) {
+            event.waitUntil?.(fetchPromise);
+            return cached;
+          }
+          return fetchPromise;
         }),
       ),
     );
   } else {
-    // Network-First for HTML pages.
+    // Network-First for HTML pages with Navigation Preload + cache fallback.
     event.respondWith(
-      fetch(request)
+      Promise.resolve(event.preloadResponse)
+        .then((preloaded) => preloaded || fetch(request))
         .then((response) => {
           if (response.status === 200) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            const putPromise = caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, clone));
+            event.waitUntil?.(putPromise);
           }
           return response;
         })
