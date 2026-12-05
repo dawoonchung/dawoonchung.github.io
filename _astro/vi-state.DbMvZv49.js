@@ -1,0 +1,1 @@
+import{b as e,y as t}from"./web.Dhkheptp.js";var[n,r]=t(()=>e([!0,!0,!0]));function i(e){r(t=>t.map((t,n)=>n===e?!t:t))}export{r as n,i as r,n as t};
