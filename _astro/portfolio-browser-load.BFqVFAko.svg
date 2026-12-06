@@ -1,0 +1,293 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 960 440"
+  width="960"
+  height="440"
+  role="img"
+  aria-labelledby="arch-title arch-desc"
+>
+  <title id="arch-title">What Your Browser Loads: V1 vs. V5</title>
+  <desc id="arch-desc">
+    Side-by-side comparison of what the browser had to download in V1 versus
+    V5. V1 loaded React, Bootstrap, Sass CSS, Adobe Typekit scripts, Three.js,
+    and an 11 MB 3D JSON file up front. V5 delivers plain HTML, tiny inlined
+    native CSS, and self-hosted fonts immediately in 0.2 seconds, waking up a
+    lightweight WebGPU background worker only when you scroll to the 3D scene.
+  </desc>
+
+  <!-- Canvas background -->
+  <rect width="960" height="440" fill="#ffffff" />
+  <rect
+    x="0.5"
+    y="0.5"
+    width="959"
+    height="439"
+    fill="none"
+    stroke="#e6e6e4"
+    stroke-width="1"
+  />
+
+  <!-- Header -->
+  <text
+    x="48"
+    y="50"
+    fill="#757575"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="12"
+    letter-spacing="1.6"
+  >
+    UNDER THE HOOD · SIMPLIFIED
+  </text>
+  <text
+    x="48"
+    y="84"
+    fill="#222222"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="26"
+    font-weight="700"
+  >
+    What a visitor’s browser has to carry
+  </text>
+
+  <!-- Left column: V1 (2019) -->
+  <g transform="translate(48, 118)">
+    <rect
+      x="0"
+      y="0"
+      width="410"
+      height="284"
+      rx="6"
+      fill="#fafaf8"
+      stroke="#e6e6e4"
+      stroke-width="1"
+    />
+    <text
+      x="24"
+      y="34"
+      fill="#757575"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="12"
+      font-weight="600"
+      letter-spacing="1"
+    >
+      BEFORE · V1 (2019)
+    </text>
+    <text
+      x="24"
+      y="58"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="18"
+      font-weight="700"
+    >
+      Heavy up-front bundle
+    </text>
+
+    <!-- Stacked blocks representing weight -->
+    <g transform="translate(24, 78)">
+      <rect x="0" y="0" width="362" height="32" rx="4" fill="#d8d8d4" />
+      <text
+        x="14"
+        y="21"
+        fill="#222222"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="13"
+        font-weight="600"
+      >
+        React + Bootstrap + Sass CSS
+      </text>
+
+      <rect x="0" y="40" width="362" height="32" rx="4" fill="#d8d8d4" />
+      <text
+        x="14"
+        y="61"
+        fill="#222222"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="13"
+        font-weight="600"
+      >
+        Adobe Typekit (3rd-party font scripts)
+      </text>
+
+      <rect x="0" y="80" width="362" height="32" rx="4" fill="#c6c6c1" />
+      <text
+        x="14"
+        y="101"
+        fill="#222222"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="13"
+        font-weight="600"
+      >
+        Three.js 3D Library (~600 KB)
+      </text>
+
+      <rect x="0" y="120" width="362" height="44" rx="4" fill="#504f4e" />
+      <text
+        x="14"
+        y="141"
+        fill="#ffffff"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="13"
+        font-weight="600"
+      >
+        11 MB Pre-Computed 3D Coordinates
+      </text>
+      <text
+        x="14"
+        y="156"
+        fill="#d8d8d4"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="11"
+      >
+        + 28.3 MB case-study video · 653 image files
+      </text>
+    </g>
+
+    <text
+      x="24"
+      y="266"
+      fill="#757575"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="12"
+    >
+      Browser downloads &amp; boots everything up front.
+    </text>
+  </g>
+
+  <!-- Center arrow -->
+  <g transform="translate(468, 250)">
+    <line x1="0" y1="0" x2="24" y2="0" stroke="#222222" stroke-width="2" />
+    <polyline
+      points="17,-6 24,0 17,6"
+      fill="none"
+      stroke="#222222"
+      stroke-width="2"
+    />
+  </g>
+
+  <!-- Right column: V5 (2026) -->
+  <g transform="translate(502, 118)">
+    <rect
+      x="0"
+      y="0"
+      width="410"
+      height="284"
+      rx="6"
+      fill="#ffffff"
+      stroke="#222222"
+      stroke-width="1.5"
+    />
+    <rect x="24" y="18" width="136" height="22" rx="3" fill="#f6e81e" />
+    <text
+      x="92"
+      y="33"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="11.5"
+      font-weight="700"
+      letter-spacing="0.8"
+    >
+      NOW · V5 (2026)
+    </text>
+    <text
+      x="24"
+      y="62"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="18"
+      font-weight="700"
+    >
+      Instant page, lazy 3D
+    </text>
+
+    <!-- Instant paint layer -->
+    <g transform="translate(24, 82)">
+      <rect x="0" y="0" width="362" height="58" rx="4" fill="#222222" />
+      <text
+        x="14"
+        y="24"
+        fill="#f6e81e"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="11"
+        font-weight="700"
+      >
+        FIRST PAINT · 0.2 SECONDS
+      </text>
+      <text
+        x="14"
+        y="44"
+        fill="#ffffff"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="12.5"
+        font-weight="600"
+      >
+        Plain HTML + Inlined CSS (~3 KB) + Local Fonts
+      </text>
+
+      <!-- Zero framework badge -->
+      <rect
+        x="0"
+        y="70"
+        width="362"
+        height="34"
+        rx="4"
+        fill="#fffde6"
+        stroke="#f6e81e"
+        stroke-width="1.2"
+      />
+      <text
+        x="14"
+        y="92"
+        fill="#222222"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="12.5"
+        font-weight="600"
+      >
+        Zero UI framework · 0 B app JS on static pages
+      </text>
+
+      <!-- On-demand 3D layer -->
+      <rect
+        x="0"
+        y="116"
+        width="362"
+        height="48"
+        rx="4"
+        fill="#f5f5f3"
+        stroke="#c6c6c1"
+        stroke-width="1"
+        stroke-dasharray="4 3"
+      />
+      <text
+        x="14"
+        y="136"
+        fill="#504f4e"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="11"
+        font-weight="600"
+      >
+        ONLY WHEN SCROLLED INTO VIEW
+      </text>
+      <text
+        x="14"
+        y="154"
+        fill="#222222"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="12"
+      >
+        WebGPU worker (~24 KB) builds 12,200 points live
+      </text>
+    </g>
+
+    <text
+      x="24"
+      y="266"
+      fill="#504f4e"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="12"
+    >
+      Zero layout shift, zero blocking CSS, 60fps 3D.
+    </text>
+  </g>
+</svg>

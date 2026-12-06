@@ -1,0 +1,247 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 960 440"
+  width="960"
+  height="440"
+  role="img"
+  aria-labelledby="timeline-title timeline-desc"
+>
+  <title id="timeline-title">Portfolio Evolution: Six Years vs. Three Days</title>
+  <desc id="timeline-desc">
+    Timeline comparing how long each version of dawoonchung.com took: V1 took
+    six months solo in 2019-2020, V2 took over a year of spare evenings in
+    2024-2025, V3 was the first AI-assisted refactor in Spring 2026 requiring
+    several rounds of back-and-forth, and V3.2 through V5 happened in just three
+    days with Gemini Neon in December 2026.
+  </desc>
+
+  <!-- Canvas background -->
+  <rect width="960" height="440" fill="#ffffff" />
+  <rect
+    x="0.5"
+    y="0.5"
+    width="959"
+    height="439"
+    fill="none"
+    stroke="#e6e6e4"
+    stroke-width="1"
+  />
+
+  <!-- Header -->
+  <text
+    x="48"
+    y="52"
+    fill="#757575"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="12"
+    letter-spacing="1.6"
+  >
+    THE PACE OF CHANGE · 2019 – 2026
+  </text>
+  <text
+    x="48"
+    y="86"
+    fill="#222222"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="26"
+    font-weight="700"
+  >
+    Six years of iterations, compressed into three days
+  </text>
+
+  <!-- Row 1: V1 -->
+  <g transform="translate(48, 126)">
+    <text
+      x="0"
+      y="16"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="16"
+      font-weight="700"
+    >
+      V1 · 2019–2020
+    </text>
+    <text
+      x="0"
+      y="36"
+      fill="#757575"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      Solo lockdown build
+    </text>
+
+    <!-- Track -->
+    <rect x="200" y="6" width="664" height="32" rx="4" fill="#f5f5f3" />
+    <!-- Bar -->
+    <rect x="200" y="6" width="380" height="32" rx="4" fill="#d8d8d4" />
+    <text
+      x="214"
+      y="27"
+      fill="#222222"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="12"
+      font-weight="600"
+    >
+      ~6 MONTHS
+    </text>
+    <text
+      x="594"
+      y="26"
+      fill="#504f4e"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      React, Bootstrap, Three.js, 11 MB 3D file
+    </text>
+  </g>
+
+  <!-- Row 2: V2 -->
+  <g transform="translate(48, 196)">
+    <text
+      x="0"
+      y="16"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="16"
+      font-weight="700"
+    >
+      V2 · 2024–2025
+    </text>
+    <text
+      x="0"
+      y="36"
+      fill="#757575"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      Solo spare evenings
+    </text>
+
+    <rect x="200" y="6" width="664" height="32" rx="4" fill="#f5f5f3" />
+    <rect x="200" y="6" width="430" height="32" rx="4" fill="#c6c6c1" />
+    <text
+      x="214"
+      y="27"
+      fill="#222222"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="12"
+      font-weight="600"
+    >
+      12+ MONTHS (ON &amp; OFF)
+    </text>
+    <text
+      x="644"
+      y="26"
+      fill="#504f4e"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      SolidJS, TS, static build
+    </text>
+  </g>
+
+  <!-- Row 3: V3 -->
+  <g transform="translate(48, 266)">
+    <text
+      x="0"
+      y="16"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="16"
+      font-weight="700"
+    >
+      V3 · Spring 2026
+    </text>
+    <text
+      x="0"
+      y="36"
+      fill="#757575"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      First AI agent pass
+    </text>
+
+    <rect x="200" y="6" width="664" height="32" rx="4" fill="#f5f5f3" />
+    <rect x="200" y="6" width="230" height="32" rx="4" fill="#504f4e" />
+    <text
+      x="214"
+      y="27"
+      fill="#ffffff"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="12"
+      font-weight="600"
+    >
+      ROUNDS OF PING-PONG
+    </text>
+    <text
+      x="444"
+      y="26"
+      fill="#504f4e"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+    >
+      Stripped Three.js → custom WebGPU 3D
+    </text>
+  </g>
+
+  <!-- Divider -->
+  <line
+    x1="48"
+    y1="328"
+    x2="912"
+    y2="328"
+    stroke="#e6e6e4"
+    stroke-width="1"
+    stroke-dasharray="4 4"
+  />
+
+  <!-- Row 4: V3.2 -> V4 -> V5 (Hero highlight) -->
+  <g transform="translate(48, 348)">
+    <text
+      x="0"
+      y="18"
+      fill="#222222"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="16"
+      font-weight="700"
+    >
+      V3.2 → V4 → V5
+    </text>
+    <text
+      x="0"
+      y="38"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13"
+      font-weight="600"
+    >
+      Dec 2026 · Gemini Neon
+    </text>
+
+    <rect x="200" y="4" width="664" height="40" rx="4" fill="#fffde6" stroke="#f6e81e" stroke-width="1.5" />
+    <rect x="200" y="4" width="96" height="40" rx="4" fill="#f6e81e" />
+    <text
+      x="248"
+      y="29"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="13"
+      font-weight="700"
+    >
+      3 DAYS
+    </text>
+    <text
+      x="312"
+      y="29"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="13.5"
+      font-weight="600"
+    >
+      Astro 7 · Zero frameworks · Native CSS · 177 checks · 4×100 scores
+    </text>
+  </g>
+</svg>

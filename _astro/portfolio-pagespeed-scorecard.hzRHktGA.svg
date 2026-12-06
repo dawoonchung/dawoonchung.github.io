@@ -1,0 +1,251 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 960 320"
+  width="960"
+  height="320"
+  role="img"
+  aria-labelledby="scorecard-title scorecard-desc"
+>
+  <title id="scorecard-title">Live PageSpeed Insights Scorecard: 4 × 100</title>
+  <desc id="scorecard-desc">
+    Live PageSpeed Insights results for dawoonchung.com after V5: 100 for
+    Performance, 100 for Accessibility, 100 for Best Practices, and 100 for SEO
+    across both Mobile and Desktop, with 0.2 second desktop load, 0 millisecond
+    blocking time, and 0.000 desktop layout shift.
+  </desc>
+
+  <!-- Canvas background -->
+  <rect width="960" height="320" fill="#ffffff" />
+  <rect
+    x="0.5"
+    y="0.5"
+    width="959"
+    height="319"
+    fill="none"
+    stroke="#e6e6e4"
+    stroke-width="1"
+  />
+
+  <!-- Header -->
+  <text
+    x="480"
+    y="44"
+    text-anchor="middle"
+    fill="#757575"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="12"
+    letter-spacing="1.6"
+  >
+    LIVE PAGESPEED INSIGHTS · MOBILE &amp; DESKTOP
+  </text>
+
+  <!-- Four 100 rings -->
+  <!-- Ring 1: Performance -->
+  <g transform="translate(168, 138)">
+    <circle cx="0" cy="0" r="48" fill="#edf8f0" />
+    <circle
+      cx="0"
+      cy="0"
+      r="48"
+      fill="none"
+      stroke="#0c8043"
+      stroke-width="5.5"
+    />
+    <text
+      x="0"
+      y="9"
+      text-anchor="middle"
+      fill="#0c8043"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="28"
+      font-weight="700"
+    >
+      100
+    </text>
+    <text
+      x="0"
+      y="76"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="14"
+      font-weight="600"
+    >
+      Performance
+    </text>
+  </g>
+
+  <!-- Ring 2: Accessibility -->
+  <g transform="translate(376, 138)">
+    <circle cx="0" cy="0" r="48" fill="#edf8f0" />
+    <circle
+      cx="0"
+      cy="0"
+      r="48"
+      fill="none"
+      stroke="#0c8043"
+      stroke-width="5.5"
+    />
+    <text
+      x="0"
+      y="9"
+      text-anchor="middle"
+      fill="#0c8043"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="28"
+      font-weight="700"
+    >
+      100
+    </text>
+    <text
+      x="0"
+      y="76"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="14"
+      font-weight="600"
+    >
+      Accessibility
+    </text>
+  </g>
+
+  <!-- Ring 3: Best Practices -->
+  <g transform="translate(584, 138)">
+    <circle cx="0" cy="0" r="48" fill="#edf8f0" />
+    <circle
+      cx="0"
+      cy="0"
+      r="48"
+      fill="none"
+      stroke="#0c8043"
+      stroke-width="5.5"
+    />
+    <text
+      x="0"
+      y="9"
+      text-anchor="middle"
+      fill="#0c8043"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="28"
+      font-weight="700"
+    >
+      100
+    </text>
+    <text
+      x="0"
+      y="76"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="14"
+      font-weight="600"
+    >
+      Best Practices
+    </text>
+  </g>
+
+  <!-- Ring 4: SEO -->
+  <g transform="translate(792, 138)">
+    <circle cx="0" cy="0" r="48" fill="#edf8f0" />
+    <circle
+      cx="0"
+      cy="0"
+      r="48"
+      fill="none"
+      stroke="#0c8043"
+      stroke-width="5.5"
+    />
+    <text
+      x="0"
+      y="9"
+      text-anchor="middle"
+      fill="#0c8043"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="28"
+      font-weight="700"
+    >
+      100
+    </text>
+    <text
+      x="0"
+      y="76"
+      text-anchor="middle"
+      fill="#222222"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-size="14"
+      font-weight="600"
+    >
+      SEO
+    </text>
+  </g>
+
+  <!-- Bottom vital strip -->
+  <line x1="64" y1="244" x2="896" y2="244" stroke="#e6e6e4" stroke-width="1" />
+
+  <text
+    x="210"
+    y="278"
+    text-anchor="middle"
+    fill="#222222"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="14"
+    font-weight="700"
+  >
+    0.2 s
+  </text>
+  <text
+    x="210"
+    y="298"
+    text-anchor="middle"
+    fill="#757575"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="12"
+  >
+    Desktop Main Content
+  </text>
+
+  <text
+    x="480"
+    y="278"
+    text-anchor="middle"
+    fill="#222222"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="14"
+    font-weight="700"
+  >
+    0 ms
+  </text>
+  <text
+    x="480"
+    y="298"
+    text-anchor="middle"
+    fill="#757575"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="12"
+  >
+    Total Blocking Time
+  </text>
+
+  <text
+    x="750"
+    y="278"
+    text-anchor="middle"
+    fill="#222222"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="14"
+    font-weight="700"
+  >
+    0.000
+  </text>
+  <text
+    x="750"
+    y="298"
+    text-anchor="middle"
+    fill="#757575"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="12"
+  >
+    Desktop Layout Shift
+  </text>
+</svg>
