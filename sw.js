@@ -2,8 +2,10 @@
  * Service Worker for dawoonchung.com
  *
  * Strategy:
- * - Range requests & video streams (.mp4/.webm): Bypass SW (native HTTP cache + Range seeking).
- * - Content-hashed Astro/Vite bundles (/_astro/*, /assets/*): Cache-First (immutable).
+ * - Range requests & video streams (.mp4/.webm): Bypass SW (native HTTP cache
+ *   + Range seeking).
+ * - Content-hashed Astro/Vite bundles (/_astro/*, /assets/*): Cache-First
+ *   (immutable).
  * - Other static assets: Stale-While-Revalidate (with event.waitUntil).
  * - HTML pages: Network-First with Navigation Preload + cache fallback.
  */

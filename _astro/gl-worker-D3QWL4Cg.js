@@ -92,7 +92,12 @@ fn vs_main(
 @builtin(instance_index) ii : u32,
 ) -> VertOut {
 let base     = ii * 3u;
-let worldPos = vec4<f32>(positions[base], positions[base + 1u], positions[base + 2u], 1.0);
+let worldPos = vec4<f32>(
+positions[base],
+positions[base + 1u],
+positions[base + 2u],
+1.0,
+);
 let mvPos  = draw.modelViewMatrix * worldPos;
 let clip   = frame.projectionMatrix * mvPos;
 let depth  = max(-mvPos.z, 0.001);
