@@ -181,7 +181,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() =>
           caches
-            .match(request)
+            .match(request, { ignoreSearch: true })
             .then(
               (cached) => cached || new Response('Offline', { status: 503 }),
             ),
