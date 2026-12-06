@@ -91,8 +91,8 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
 }
 `;function ge(e,t,n,r=[0,0,0],i=[0,0,0]){let a=n.byteLength,o=e.createBuffer({label:`point-cloud-positions`,size:a,usage:136});e.queue.writeBuffer(o,0,n);let s=e.createBuffer({label:`point-cloud-src0`,size:a,usage:136}),c=e.createBuffer({label:`point-cloud-delta`,size:a,usage:136}),l=e.createBuffer({label:`point-cloud-lerp-params`,size:16,usage:72}),u=new Float32Array(n);return{positionBuf:o,computeBindGroup:e.createBindGroup({layout:t,entries:[{binding:0,resource:{buffer:s}},{binding:1,resource:{buffer:c}},{binding:2,resource:{buffer:o}},{binding:3,resource:{buffer:l}}]}),paramsBuf:l,vertexCount:n.length/3,position:_(r),rotation:_(i),opacity:1,setAnimationSource(t,n){e.queue.writeBuffer(s,0,t),e.queue.writeBuffer(c,0,n)},setCpuVertices(e){u=e},getVertices(){return u},dispose(){o.destroy(),s.destroy(),c.destroy(),l.destroy()}}}var _e=`// WebGPU render shaders: instanced quad rendering with SDF circle.
 // WebGPU has no gl.POINTS or gl_PointCoord, so each point is drawn as
-// a 6-vertex quad (2 triangles). The vertex shader reads world position
-// from a storage buffer via instance_index.
+// a 4-vertex triangle-strip quad (2 triangles). The vertex shader reads
+// world position from a storage buffer via instance_index.
 
 // ── Uniforms ────────────────────────────────────────────────────────────────
 // Shared across all draw calls in a frame (fog, projection).
