@@ -8,7 +8,7 @@
  * - HTML pages: Network-First with Navigation Preload + cache fallback.
  */
 
-const CACHE_NAME = 'dwc-v4.1.0';
+const CACHE_NAME = 'dwc-v5.0.0';
 
 /** Video extensions delegated directly to native HTTP Range/cache handling. */
 const VIDEO_EXTENSIONS = ['.mp4', '.webm'];

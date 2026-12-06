@@ -1,5 +1,16 @@
 # Change Log
 
+## [v5.0.0]
+
+**Zero-Framework Architecture, Native CSS Design System, Astro 7 SHA-256 CSP & WebGPU Engine Polish**
+
+- **Zero-Framework Endgame**: Removed SolidJS (`solid-js`, `@astrojs/solid-js`, `classnames`) completely; migrated the Visual Intelligence 3D host and stage observer to a zero-dependency vanilla TypeScript `VisualIntelligenceController` with stateless viewport-midpoint stage resolution, `bfcache` `<canvas>` suspend/resume, Speculation Rules `document.prerendering` deferral, and background-tab `pendingIntroZoom` handling.
+- **100% Native CSS Design System**: Migrated every stylesheet from SCSS to modern native CSS (`tokens.css`, `theme.css`, and order-independent `primitives.module.css`), dropped `sass`, `stylelint-scss`, `postcss`, `autoprefixer`, and legacy `browserslist` in favor of Vite 8's built-in LightningCSS, and added a unit-tested breakpoint guard (`css-tokens.test.ts`).
+- **Astro 7 Native SHA-256 CSP**: Enabled strict Content Security Policy (`security.csp`) with build-time SHA-256 hashing for all inline styles and scripts, removed static inline `style="..."` attributes, scoped Shiki syntax attributes exclusively to blog articles, and added automated build & Playwright `securitypolicyviolation` checks asserting zero violations on every route.
+- **Critical-Path, Media & 3D Hot-Path Optimization**: Inlined page stylesheets, preloaded critical latin WOFF2 fonts (variable Quicksand + Libre Caslon Text), optimized WebGPU/WebGL2 render & compute loops (zero per-frame heap allocations, single command buffer, overlapping CPU point generation with WebGPU adapter IPC), trimmed SVGs/public assets, deferred GA4 `gtag/js` until after prerendering activation + idle, and upgraded Service Worker (`dwc-v5.0.0`) with Navigation Preload and `{ ignoreSearch: true }` offline HTML fallback.
+- **Accessibility, SEO & CI Hardening**: Achieved zero severe WCAG 2.1 AA violations with expanded WCAG 2.2 SC 2.5.8 touch targets (`>= 24×24px`), dark `theme-color` browser chrome for dark case studies, upgraded `BlogPosting` JSON-LD, expanded visual regression coverage to **55 deterministic snapshots** across 5 breakpoints (`390px`, `768px`, `1024px`, `1280px`, `1440px`), and hardened `.github/workflows/deploy.yml` & `ci.yml`.
+- **Developer & Agent Documentation**: Added pseudo-code-level documentation across the 3D engine, worker, controller, `<Head>`, observers, and CSS architecture, introduced `AGENTS.md`, and revamped both the developer and public-facing READMEs.
+
 ## [v4.1.0]
 
 **Sharp Image Pipeline, MDX Content Collections, Blog Foundation & Home SSR Trim**
