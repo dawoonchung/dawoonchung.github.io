@@ -8,6 +8,7 @@ Built as a zero-framework static site with Astro 7, native CSS, and a custom Web
 
 - [Home](https://dawoonchung.com/): Overview and selected project showcase.
 - [About](https://dawoonchung.com/about/): Background in interaction design, creative technology, and AI engineering at Google DeepMind.
+- [Blog](https://dawoonchung.com/blog/): Occasional thoughts on software engineering, design, and AI.
 
 ## Selected Work
 
@@ -16,6 +17,10 @@ Built as a zero-framework static site with Astro 7, native CSS, and a custom Web
 - [The Future of Mobility](https://dawoonchung.com/work/mobility-study/): A development diary of an interactive web visualisation for qualitative data.
 - [Azizi Life – extending a fair trade business through e‑commerce](https://dawoonchung.com/work/azizi-life/): Spreading goodwill and empowering artisans through the power of an online platform.
 - [Synaesthesify](https://dawoonchung.com/work/synaesthesify/): A three-day creative experiment with the Spotify API, by three new joiners.
+
+## Blog
+
+- [Optimising My Portfolio Website in 2026](https://dawoonchung.com/blog/optimising-my-portfolio-in-2026/): Six years later, finally having the room to focus on my ideas again
 
 ## Optional
 
