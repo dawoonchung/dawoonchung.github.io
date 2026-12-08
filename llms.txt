@@ -1,13 +1,13 @@
 # Da-Woon Chung
 
-> Software Engineer at Google DeepMind. Personal portfolio showcasing selected work in interactive 3D graphics, design, and full-stack software engineering, plus occasional writing.
+> Software Engineer at Google DeepMind with a design background, collaborating with agents across Gemini post-training — human data, evaluations, inference harnesses, and RL. Personal portfolio showcasing earlier interactive 3D and design work plus writing.
 
 Built as a zero-framework static site with Astro 7, native CSS, and a custom WebGPU/WebGL2 OffscreenCanvas point-cloud engine.
 
 ## Main Pages
 
 - [Home](https://dawoonchung.com/): Overview and selected project showcase.
-- [About](https://dawoonchung.com/about/): Background in interaction design, creative technology, and AI engineering at Google DeepMind.
+- [About](https://dawoonchung.com/about/): Background in interaction design, full-stack engineering, and agent-driven Gemini post-training at Google DeepMind.
 - [Blog](https://dawoonchung.com/blog/): Occasional thoughts on software engineering, design, and AI.
 
 ## Selected Work
