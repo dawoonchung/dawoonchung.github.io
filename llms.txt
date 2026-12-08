@@ -8,6 +8,7 @@ Built as a zero-framework static site with Astro 7, native CSS, and a custom Web
 
 - [Home](https://dawoonchung.com/): Overview and selected project showcase.
 - [About](https://dawoonchung.com/about/): Background in interaction design, full-stack engineering, and agent-driven Gemini post-training at Google DeepMind.
+- [Curriculum Vitae](https://dawoonchung.com/cv/): Responsive web & print-ready Curriculum Vitae.
 - [Blog](https://dawoonchung.com/blog/): Occasional thoughts on software engineering, design, and AI.
 
 ## Selected Work
@@ -24,7 +25,6 @@ Built as a zero-framework static site with Astro 7, native CSS, and a custom Web
 
 ## Optional
 
-- [Curriculum Vitae (PDF)](https://dawoonchung.com/da-woon.chung-curriculum-vitae.pdf): Printable résumé.
 - [GitHub](https://github.com/dawoonchung): Open-source repositories including this portfolio.
 - [LinkedIn](https://www.linkedin.com/in/dawoonchung/): Professional profile.
 - [Sitemap](https://dawoonchung.com/sitemap-index.xml): XML sitemap index.
